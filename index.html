@@ -8,6 +8,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Quadra">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>Quadra — prancheta de vôlei</title>
 <style>
 :root{
@@ -17,13 +18,15 @@
   --teal:#17697F; --teal-dk:#125668; --sand:#D9A768; --sand-dk:#B9803F;
   --ok:#4FB477; --bad:#E05B5B;
   --accent:#F2C230; --accent-ink:#161206;
-  --r:14px;
+  --r:16px;
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 html,body{margin:0; background:var(--ink); color:var(--chalk);
   font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  font-size:15px; line-height:1.45; overscroll-behavior-y:contain;}
+  font-size:15px; line-height:1.45; overscroll-behavior-y:contain;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;}
+body{background:radial-gradient(120% 60% at 50% -12%, #1B2836 0%, var(--ink) 62%) no-repeat var(--ink)}
 body{padding-bottom:calc(72px + var(--safe-b))}
 body.beach{--accent:#2FC2B4; --accent-ink:#03231F}
 h1,h2,h3{margin:0; font-weight:650; letter-spacing:-.01em}
@@ -33,16 +36,21 @@ button,select,input{font:inherit; color:inherit}
   repeating-linear-gradient(0deg,var(--line) 0 1px,transparent 1px 7px); opacity:.7}
 
 /* ---------- header ---------- */
-header{position:sticky; top:0; z-index:40; background:rgba(15,21,27,.94); backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line); padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0}
+header{position:sticky; top:0; z-index:40; backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  background:linear-gradient(180deg, rgba(26,37,48,.96), rgba(15,21,27,.92));
+  border-bottom:1px solid var(--line); box-shadow:0 8px 24px rgba(0,0,0,.35);
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 14px 0}
 .brand{display:flex; align-items:baseline; gap:9px; margin-bottom:9px}
-.brand b{font-size:19px; letter-spacing:.16em; font-weight:800}
+.brand b{font-size:19px; letter-spacing:.16em; font-weight:800;
+  background:linear-gradient(180deg,#fff,#C4D2DF); -webkit-background-clip:text; background-clip:text;
+  -webkit-text-fill-color:transparent; color:#fff}
 .brand span{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);align-self:center;
-  box-shadow:0 0 0 3px rgba(255,255,255,.12)}
+.logo{width:23px; height:23px; align-self:center; flex:0 0 auto;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
 nav{display:flex; gap:22px; justify-content:center}
 nav button{background:none; border:0; padding:0 0 10px; color:var(--muted); font-size:13px; font-weight:650;
-  letter-spacing:.06em; text-transform:uppercase; border-bottom:2px solid transparent; cursor:pointer}
+  letter-spacing:.06em; text-transform:uppercase; border-bottom:2px solid transparent; cursor:pointer;
+  transition:color .15s, border-color .15s}
 nav button[aria-selected=true]{color:var(--chalk); border-color:var(--accent)}
 
 main{padding:14px 12px 20px; max-width:760px; margin:0 auto}
@@ -60,24 +68,32 @@ section[hidden]{display:none}
 .group button[aria-pressed=true]{background:var(--panel2); color:var(--chalk); box-shadow:inset 0 0 0 1px var(--line)}
 .group button.hot[aria-pressed=true]{background:var(--accent); color:var(--accent-ink); box-shadow:none}
 .btn{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 12px;
-  font-size:12.5px; font-weight:650; cursor:pointer; color:var(--chalk)}
-.btn:active{transform:translateY(1px)}
-.btn.pri{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
-.btn.gho{background:transparent}
+  font-size:12.5px; font-weight:650; cursor:pointer; color:var(--chalk);
+  box-shadow:0 2px 6px rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.04);
+  transition:transform .08s, box-shadow .15s}
+.btn:active{transform:translateY(1px); box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.btn.pri{border-color:transparent; color:var(--accent-ink);
+  background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent));
+  box-shadow:0 4px 14px color-mix(in srgb, var(--accent) 30%, transparent), inset 0 1px 0 rgba(255,255,255,.35)}
+.btn.gho{background:transparent; box-shadow:none}
 .lbl{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:650}
-.card{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:13px}
+.card{background:linear-gradient(180deg,#1A2530,#161F29); border:1px solid var(--line); border-radius:var(--r);
+  padding:13px; box-shadow:0 10px 26px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.04)}
+input:focus,select:focus{outline:none; border-color:var(--accent)!important;
+  box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent)}
 .stack{display:grid; gap:11px}
 
 /* ---------- court ---------- */
 .stage{position:relative; width:100%; margin:11px 0; border-radius:var(--r); overflow:hidden;
-  touch-action:none; user-select:none; -webkit-user-select:none}
-.stage.indoor{background:var(--orange)}
-.stage.beach{background:var(--sand-dk)}
+  touch-action:none; user-select:none; -webkit-user-select:none;
+  box-shadow:0 16px 38px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08)}
+.stage.indoor{background:linear-gradient(155deg,#DE6E33,#C4551F)}
+.stage.beach{background:linear-gradient(155deg,#C58F4B,#A97434)}
 .court{position:absolute; inset:0; }
 .court i{position:absolute; background:#fff; opacity:.92}
-.floor{position:absolute; border-radius:2px}
-.stage.indoor .floor{background:var(--teal)}
-.stage.beach .floor{background:var(--sand)}
+.floor{position:absolute; border-radius:2px; box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.stage.indoor .floor{background:linear-gradient(155deg,#1B7890,#125A6E)}
+.stage.beach .floor{background:linear-gradient(155deg,#E0B078,#CE9754)}
 .net.v{left:auto; right:auto; top:0; bottom:0; width:9px; height:auto;
   transform:translateX(-50%); border:0; border-left:2px solid #fff; border-right:2px solid #fff}
 .net{position:absolute; left:0; right:0; height:9px; transform:translateY(-50%);
@@ -88,7 +104,8 @@ canvas.draw{position:absolute; inset:0; z-index:4; touch-action:none; pointer-ev
 .stage.drawing .tok{pointer-events:none}
 .tok{position:absolute; z-index:5; width:38px; height:38px; margin:-19px 0 0 -19px; border-radius:50%;
   display:grid; place-items:center; font-size:11.5px; font-weight:800; letter-spacing:-.03em;
-  box-shadow:0 2px 6px rgba(0,0,0,.45); cursor:grab; touch-action:none}
+  box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 -2px 3px rgba(0,0,0,.14), inset 0 2px 3px rgba(255,255,255,.22);
+  cursor:grab; touch-action:none}
 .tok::before{content:''; position:absolute; inset:-9px; border-radius:50%}
 .tok.a{background:var(--accent); color:var(--accent-ink); border:2px solid rgba(255,255,255,.75)}
 .tok.b{background:#F2F6FA; color:#132030; border:2px solid var(--blue)}
@@ -112,8 +129,11 @@ canvas.draw{position:absolute; inset:0; z-index:4; touch-action:none; pointer-ev
 .tool.act:active svg{stroke:var(--accent-ink)}
 .tools::-webkit-scrollbar{display:none}
 .tool{flex:0 0 auto; width:44px; height:44px; border-radius:11px; background:var(--panel);
-  border:1px solid var(--line); display:grid; place-items:center; cursor:pointer}
-.tool[aria-pressed=true]{background:var(--accent); border-color:var(--accent)}
+  border:1px solid var(--line); display:grid; place-items:center; cursor:pointer;
+  box-shadow:0 2px 6px rgba(0,0,0,.25); transition:background .12s, border-color .12s}
+.tool[aria-pressed=true]{border-color:transparent;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent));
+  box-shadow:0 4px 12px color-mix(in srgb, var(--accent) 32%, transparent)}
 .tool[aria-pressed=true] svg{stroke:var(--accent-ink)}
 .tool svg{width:21px; height:21px; fill:none; stroke:var(--chalk); stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
 .swatches{display:flex; gap:6px}
@@ -149,7 +169,8 @@ canvas.draw{position:absolute; inset:0; z-index:4; touch-action:none; pointer-ev
 .legend b{color:var(--chalk); font-weight:700}
 
 /* ---------- learn ---------- */
-details{background:var(--panel); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+details{background:linear-gradient(180deg,#1A2530,#161F29); border:1px solid var(--line); border-radius:var(--r);
+  overflow:hidden; box-shadow:0 10px 26px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.04)}
 details+details{margin-top:9px}
 summary{padding:13px 14px; cursor:pointer; font-weight:650; font-size:14.5px; list-style:none;
   display:flex; justify-content:space-between; align-items:center; gap:10px}
@@ -198,7 +219,8 @@ details[open] summary{border-bottom:1px solid var(--line)}
   padding:0; height:1px; margin:2px 0 6px}
 .toast{position:fixed; left:50%; bottom:calc(84px + var(--safe-b)); transform:translateX(-50%);
   background:var(--chalk); color:var(--ink); padding:9px 15px; border-radius:999px; font-size:12.5px;
-  font-weight:650; z-index:90; opacity:0; pointer-events:none; transition:opacity .2s}
+  font-weight:650; z-index:90; opacity:0; pointer-events:none; transition:opacity .2s;
+  box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .toast.on{opacity:1}
 .hint{font-size:11.5px; color:var(--muted)}
 @media (min-width:900px){
@@ -227,7 +249,17 @@ details[open] summary{border-bottom:1px solid var(--line)}
 <body>
 <header>
   <div class="brand" style="justify-content:space-between">
-    <span style="display:flex;align-items:baseline;gap:9px"><span class="dot"></span><b>QUADRA</b></span>
+    <span style="display:flex;align-items:baseline;gap:9px">
+      <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.4" fill="var(--accent)"/>
+        <g fill="none" stroke="rgba(10,16,22,.85)" stroke-width="1.7" stroke-linecap="round">
+          <path d="M12 12C11.25 7.5 16.5 4.1 21.05 6.9"/>
+          <path d="M12 12C11.25 7.5 16.5 4.1 21.05 6.9" transform="rotate(120 12 12)"/>
+          <path d="M12 12C11.25 7.5 16.5 4.1 21.05 6.9" transform="rotate(240 12 12)"/>
+        </g>
+        <circle cx="12" cy="12" r="10.4" fill="none" stroke="rgba(10,16,22,.85)" stroke-width="1.7"/>
+      </svg>
+      <b>QUADRA</b></span>
     <div class="group" id="surfSel" style="padding:2px">
       <button data-s="indoor" aria-pressed="true" class="hot">Quadra</button>
       <button data-s="beach" aria-pressed="false" class="hot">Areia</button>
@@ -793,7 +825,11 @@ $('#playList').onclick=async e=>{
   const x=p[+b.dataset.load]; if(!x)return;
   clearHist();
   state.surface=x.surface;state.view=x.view;state.nA=x.nA;state.nB=x.nB;state.frames=x.frames;state.f=0;
-  pressGroup('#surface','s',state.surface);pressGroup('#viewmode','m',state.view);
+  pressGroup('#surfSel','s',state.surface);pressGroup('#viewmode','m',state.view);
+  document.body.classList.toggle('beach',state.surface==='beach');
+  $('#surfTag').textContent = state.surface==='beach'?'Areia 16 × 8 m':'Quadra 18 × 9 m';
+  $('#rotWrap').hidden = state.surface==='beach';
+  $('#praiaWrap').hidden = state.surface!=='beach';
   countBtns($('#cntA'),'A');countBtns($('#cntB'),'B');renderFrames();buildCourt();syncTool();toast('Jogada aberta');
 };
 
@@ -1344,12 +1380,32 @@ $('#tabs').onclick=e=>{
 
 function iconDataURL(size){
   const c=document.createElement('canvas');c.width=c.height=size;const x=c.getContext('2d');
-  x.fillStyle='#0F151B';x.fillRect(0,0,size,size);
-  const m=size*.16;
-  x.fillStyle='#17697F';x.fillRect(m,m*1.4,size-2*m,size-2.8*m);
-  x.strokeStyle='#fff';x.lineWidth=size*.022;x.strokeRect(m,m*1.4,size-2*m,size-2.8*m);
-  x.beginPath();x.moveTo(m,size/2);x.lineTo(size-m,size/2);x.lineWidth=size*.045;x.strokeStyle='#F2C230';x.stroke();
-  x.beginPath();x.arc(size*.68,size*.35,size*.07,0,7);x.fillStyle='#F2C230';x.fill();
+  x.scale(size/512,size/512);
+  const rr=(px,py,w,h,r)=>{x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);
+    x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath();};
+  const g=x.createLinearGradient(0,0,512,512);
+  g.addColorStop(0,'#1C2A38');g.addColorStop(1,'#0C1219');
+  x.fillStyle=g;x.fillRect(0,0,512,512);
+  /* prancheta */
+  rr(224,106,200,280,22);x.fillStyle='rgba(0,0,0,.35)';x.fill();
+  rr(216,96,200,280,22);x.fillStyle='#EAF0F5';x.fill();
+  rr(281,72,70,48,12);x.fillStyle='#31404F';x.fill();
+  x.beginPath();x.arc(316,94,10,0,7);x.fillStyle='#EAF0F5';x.fill();
+  x.fillStyle='#17697F';x.fillRect(240,150,152,196);
+  x.lineWidth=6;x.strokeStyle='#fff';x.strokeRect(240,150,152,196);
+  x.beginPath();x.moveTo(240,248);x.lineTo(392,248);x.stroke();
+  x.beginPath();x.arc(350,195,13,0,7);x.fillStyle='#fff';x.fill();
+  x.beginPath();x.arc(285,300,13,0,7);x.fillStyle='#F2C230';x.fill();
+  /* bola */
+  const cx=185,cy=330,r=138;
+  x.beginPath();x.arc(cx+10,cy+14,r,0,7);x.fillStyle='rgba(0,0,0,.35)';x.fill();
+  x.beginPath();x.arc(cx,cy,r,0,7);x.fillStyle='#F2C230';x.fill();
+  x.save();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();
+  x.strokeStyle='#131C26';x.lineWidth=11;x.lineCap='round';
+  for(let i=0;i<3;i++){x.save();x.translate(cx,cy);x.rotate(i*2*Math.PI/3);
+    x.beginPath();x.moveTo(0,0);x.bezierCurveTo(-10,-60,60,-105,120,-68);x.stroke();x.restore();}
+  x.restore();
+  x.beginPath();x.arc(cx,cy,r-5.5,0,7);x.lineWidth=11;x.strokeStyle='#131C26';x.stroke();
   return c.toDataURL('image/png');
 }
 /* Hospedado (http/https): usa o manifesto e o service worker de verdade.
