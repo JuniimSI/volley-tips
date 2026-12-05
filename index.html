@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F151B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -243,7 +243,160 @@ details[open] summary{border-bottom:1px solid var(--line)}
   main{max-width:1320px}
   .cols{grid-template-columns:minmax(0,1fr) 440px}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.fault svg .an{animation:none!important}}
+/* =====================================================
+   v2 — visual de app
+   ===================================================== */
+:root{--panel:#151E28; --panel2:#1E2A37; --line:#2B3A49; --r:20px;
+  --glass:rgba(18,26,35,.78); --spring:cubic-bezier(.3,1.3,.5,1)}
+body{background:radial-gradient(90% 50% at 50% -8%, #22344A 0%, transparent 70%),
+  linear-gradient(180deg,#0F151B,#0B1016) fixed; padding-bottom:calc(92px + var(--safe-b))}
+header{background:var(--glass); box-shadow:none; border-bottom:1px solid rgba(255,255,255,.06);
+  padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px}
+.brand{margin:0}
+.brand b{font-size:17px; letter-spacing:.2em}
+#surfSel{background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.08); border-radius:999px}
+#surfSel button{border-radius:999px; padding:6px 14px}
+
+/* barra de abas inferior (app) */
+nav#tabs{position:fixed; left:12px; right:12px; bottom:calc(10px + var(--safe-b)); z-index:60;
+  display:flex; gap:4px; padding:6px; max-width:420px; margin:0 auto; justify-content:stretch;
+  background:var(--glass); backdrop-filter:blur(18px) saturate(1.4); -webkit-backdrop-filter:blur(18px) saturate(1.4);
+  border:1px solid rgba(255,255,255,.09); border-radius:24px;
+  box-shadow:0 14px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07)}
+nav#tabs button{flex:1; display:grid; justify-items:center; gap:3px; padding:8px 4px 7px; border:0; border-radius:18px;
+  background:none; color:var(--muted); font-size:10.5px; letter-spacing:.04em; text-transform:none; font-weight:650;
+  transition:background .2s, color .2s, transform .15s var(--spring)}
+nav#tabs svg{width:23px; height:23px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round}
+nav#tabs button:active{transform:scale(.94)}
+nav#tabs button[aria-selected=true]{color:var(--accent-ink);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 85%,#fff),var(--accent));
+  box-shadow:0 6px 18px color-mix(in srgb,var(--accent) 35%,transparent), inset 0 1px 0 rgba(255,255,255,.4)}
+
+/* controles */
+.group{background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.07); border-radius:14px; padding:4px}
+.group button{border-radius:10px; transition:background .18s,color .18s}
+.group button[aria-pressed=true]{background:rgba(255,255,255,.1); box-shadow:none; color:#fff}
+.card,details{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02)); border-color:rgba(255,255,255,.08);
+  border-radius:var(--r); box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.btn{border-radius:12px; padding:9px 14px; background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.09)}
+.btn.pri{border-color:transparent; background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 85%,#fff),var(--accent))}
+.btn.gho{background:transparent}
+.tools{background:var(--glass); border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:7px;
+  box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tool{background:transparent; border-color:transparent; box-shadow:none; border-radius:13px}
+.tool.act{background:rgba(255,255,255,.06)}
+.sw{border-radius:50%; box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.sw[aria-pressed=true]{border-color:#fff; transform:scale(1.15)}
+.fchip{border-radius:50%; background:rgba(255,255,255,.05)}
+
+/* quadra */
+.stage{border-radius:22px; box-shadow:0 22px 50px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.07)}
+.stage.indoor{background:radial-gradient(120% 100% at 50% 0%,#E98A4E,#B9481A)}
+.stage.beach{background:radial-gradient(120% 100% at 50% 0%,#D19B58,#9E6B2C)}
+.stage.indoor .floor{background:linear-gradient(160deg,#1E86A0,#0F5063)}
+.stage.beach .floor{background:linear-gradient(160deg,#EBC38C,#D0994F)}
+.floor{border-radius:3px; box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.floor::after{content:''; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 45%)}
+.court i{opacity:.85}
+
+/* fichas */
+.tok{width:42px; height:42px; margin:-21px 0 0 -21px; font-size:12px;
+  box-shadow:0 6px 14px rgba(0,0,0,.45), inset 0 -3px 5px rgba(0,0,0,.18), inset 0 2px 4px rgba(255,255,255,.35)}
+.tok.a{background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent) 62%)}
+.tok.b{background:radial-gradient(circle at 35% 28%,#fff,#DCE6F0 70%)}
+.tok.ball{width:24px; height:24px; margin:-12px 0 0 -12px}
+.tok small{top:calc(100% + 3px); font-size:9.5px}
+.tok.r-L,.tok.r-P,.tok.r-C,.tok.r-O,.tok.r-LIB{color:#0B141C; border:2px solid rgba(255,255,255,.85)}
+.r-L{background:radial-gradient(circle at 35% 28%,#FFE680,#F2B820 65%)}
+.r-P{background:radial-gradient(circle at 35% 28%,#B5D6FF,#4F97F0 65%)}
+.r-C{background:radial-gradient(circle at 35% 28%,#DCC8FF,#9A72F2 65%)}
+.r-O{background:radial-gradient(circle at 35% 28%,#FFC0A8,#F2653F 65%)}
+.r-LIB{background:radial-gradient(circle at 35% 28%,#B8F5D0,#3DBE76 65%)}
+.tok.setter::after{content:''; position:absolute; inset:-6px; border-radius:50%;
+  border:2px solid rgba(255,230,128,.75); animation:ring 2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+#rotStage .tok.anim,#bStage .tok.anim{transition:left .7s cubic-bezier(.3,.9,.3,1), top .7s cubic-bezier(.3,.9,.3,1)}
+.zonelab{font-size:12px; color:rgba(255,255,255,.3); letter-spacing:.04em}
+.dot{display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; vertical-align:-1px;
+  border:1.5px solid rgba(255,255,255,.8)}
+
+/* rodízio */
+.rothead{display:flex; justify-content:space-between; align-items:flex-end; gap:12px}
+.rothead h2{font-size:26px; letter-spacing:-.02em; margin-top:2px}
+.rotbar{display:grid; grid-template-columns:repeat(6,1fr); gap:6px; overflow:visible}
+.rchip{padding:11px 0; border-radius:14px; text-align:center; font-size:14px; background:rgba(255,255,255,.04);
+  border-color:rgba(255,255,255,.08); transition:background .18s,color .18s,transform .15s var(--spring)}
+.rchip:active{transform:scale(.94)}
+.rchip[aria-pressed=true]{background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 85%,#fff),var(--accent));
+  color:var(--accent-ink); border-color:transparent; box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 30%,transparent)}
+.exp .line{padding:11px 0; border-top:1px solid rgba(255,255,255,.06); animation:fadeUp .35s ease both}
+.exp .line:first-child{border-top:0; padding-top:2px}
+.exp{gap:0}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.pill{border-radius:999px; padding:3px 10px}
+section:not([hidden]){animation:fadeUp .3s ease both}
+
+@media (min-width:900px){
+  body{padding-bottom:26px}
+  nav#tabs{position:fixed; top:9px; bottom:auto; left:50%; right:auto; transform:translateX(-50%); width:380px; z-index:61;
+    padding:4px; border-radius:16px; box-shadow:none; background:rgba(255,255,255,.05)}
+  nav#tabs button{grid-auto-flow:column; align-items:center; gap:8px; padding:8px 6px; font-size:13px; border-radius:12px}
+  nav#tabs svg{width:18px; height:18px}
+  .colB{top:84px}
+}
+/* gravação ao vivo */
+.rectime{display:flex; align-items:center; justify-content:center; gap:10px}
+.rectime b{font-size:30px; font-weight:750; letter-spacing:.02em; font-variant-numeric:tabular-nums}
+.recdot{width:12px; height:12px; border-radius:50%; background:#5A6876}
+.recdot.on{background:#FF4D4D; box-shadow:0 0 0 0 rgba(255,77,77,.6); animation:recpulse 1.2s infinite}
+.recdot.pau{background:#F2C230}
+@keyframes recpulse{70%{box-shadow:0 0 0 9px rgba(255,77,77,0)}100%{box-shadow:0 0 0 0 rgba(255,77,77,0)}}
+.recprog{height:4px; border-radius:2px; background:rgba(255,255,255,.08); overflow:hidden}
+.recprog i{display:block; height:100%; width:0; background:var(--accent); border-radius:2px}
+.btn.rec{color:#fff; border-color:transparent; background:linear-gradient(180deg,#FF6B6B,#E04545);
+  box-shadow:0 4px 14px rgba(224,69,69,.35)}
+.btn:disabled{opacity:.4; cursor:default; box-shadow:none}
+#recCard.recording{border-color:rgba(255,77,77,.5); box-shadow:0 0 0 1px rgba(255,77,77,.25), 0 14px 34px rgba(0,0,0,.3)}
+.stage.recon{box-shadow:0 0 0 2px rgba(255,77,77,.8), 0 22px 50px rgba(0,0,0,.5)}
+/* sinais do árbitro */
+.fault{grid-template-columns:128px 1fr; gap:14px}
+.fault p b{display:inline}
+.fault .ic{padding:8px 6px 7px; border-radius:16px; text-align:center;
+  background:radial-gradient(120% 90% at 50% 0%,#24344A,#16202B); border-color:rgba(255,255,255,.08)}
+.fault svg.sig{height:auto; width:100%; aspect-ratio:1.1; stroke-width:3.6; fill:none; stroke:#DCE6EF;
+  stroke-linecap:round; stroke-linejoin:round}
+.sig .torso{fill:#223245; stroke:#9FB2C4; stroke-width:2.2}
+.sig .body circle{fill:#223245; stroke:#9FB2C4; stroke-width:2.2}
+.sig .body path:not(.torso){stroke:#9FB2C4; stroke-width:2.6}
+.sig .scene{stroke:#9FB2C4; stroke-width:2}
+.sig .tx{fill:#9FB2C4; stroke:none; font-size:7.5px; font-weight:700; text-anchor:middle; letter-spacing:.04em}
+.sig .num{fill:var(--accent); stroke:none; font-size:19px; font-weight:800; text-anchor:middle}
+.sig .hand{fill:var(--accent); stroke:var(--accent)}
+.sig .hand path,.sig .hand circle[stroke-dasharray]{fill:none}
+.sig .hand .cardrect{fill:#F2C230; stroke:none}
+.sig .ghostg{opacity:.22}
+.sig .ghostg .hand{fill:#DCE6EF; stroke:#DCE6EF}
+.sig .live .sh,.sig .live .el{animation:2.8s ease-in-out infinite both}
+.sig .live .sh{animation-name:arm-s}
+.sig .live .el{animation-name:arm-e}
+.sig.slow .live .sh,.sig.slow .live .el{animation-duration:4.2s}
+.sig.fast .live .sh,.sig.fast .live .el{animation-duration:1.8s}
+.sig .live{stroke:#fff}
+.sig .spin{animation:spin 1.6s linear infinite; transform-origin:0 14px}
+@keyframes arm-s{0%,10%{transform:rotate(-8deg)}34%,52%{transform:rotate(var(--sa))}
+  66%,82%{transform:rotate(var(--sa2,var(--sa)))}100%{transform:rotate(-8deg)}}
+@keyframes arm-e{0%,10%{transform:rotate(0deg)}34%,52%{transform:rotate(var(--ea))}
+  66%,82%{transform:rotate(var(--ea2,var(--ea)))}100%{transform:rotate(0deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sig.cardcyc .hand rect{animation:cardcol 2.8s steps(1) infinite}
+@keyframes cardcol{0%,50%{fill:#F2C230}51%,100%{fill:#E05B5B}}
+.fault .cap{display:block; margin-top:5px; font-size:10px; line-height:1.25; color:var(--accent); font-weight:700; letter-spacing:.02em}
+html{color-scheme:dark}
+button,summary{touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}
+  .sig .live .sh{transform:rotate(var(--sa2,var(--sa)))} .sig .live .el{transform:rotate(var(--ea2,var(--ea)))}.fault svg .an{animation:none!important}}
 </style>
 </head>
 <body>
@@ -265,12 +418,12 @@ details[open] summary{border-bottom:1px solid var(--line)}
       <button data-s="beach" aria-pressed="false" class="hot">Areia</button>
     </div>
   </div>
-  <nav id="tabs">
-    <button data-v="quadra" aria-selected="true">Quadra</button>
-    <button data-v="rot" aria-selected="false">Rotações</button>
-    <button data-v="learn" aria-selected="false">Aprender</button>
-  </nav>
 </header>
+<nav id="tabs" aria-label="Seções">
+  <button data-v="quadra" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 12h18" opacity=".55"/></svg><span>Quadra</span></button>
+  <button data-v="rot" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M20 4v4h-4"/></svg><span>Rodízio</span></button>
+  <button data-v="learn" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6 4.5 9 4.5 12 6c3-1.5 6-1.5 8-.5V18c-2-1-5-1-8 .5-3-1.5-6-1.5-8-.5z"/><path d="M12 6v12.5"/></svg><span>Aprender</span></button>
+</nav>
 
 <main>
 <!-- ============ QUADRA ============ -->
@@ -323,7 +476,7 @@ details[open] summary{border-bottom:1px solid var(--line)}
     <div class="row ctr" style="gap:12px">
       <div class="row" style="gap:7px">
         <span class="lbl">Etiqueta</span>
-        <input id="selLabel" maxlength="3" style="width:62px; background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:7px; text-align:center; font-weight:700">
+        <input id="selLabel" aria-label="Etiqueta da ficha" maxlength="3" style="width:62px; background:var(--panel2); border:1px solid var(--line); border-radius:9px; padding:7px; text-align:center; font-weight:700">
       </div>
       <div class="row" style="gap:6px">
         <button class="btn gho" id="selLib">Líbero</button>
@@ -332,7 +485,29 @@ details[open] summary{border-bottom:1px solid var(--line)}
     </div>
   </div>
 
-  <div class="card stack" style="margin-top:11px">
+  <div class="card stack" style="margin-top:11px" id="recCard">
+    <span class="eyebrow" style="text-align:center">Registrar jogada</span>
+    <div class="group" id="recMode" style="width:100%">
+      <button data-k="frames" aria-pressed="true" style="flex:1">Por quadros</button>
+      <button data-k="live" aria-pressed="false" style="flex:1">Gravar ao vivo</button>
+    </div>
+    <div id="recLive" class="stack" hidden>
+      <div class="rectime"><i class="recdot" id="recDot"></i><b id="recClock">0:00</b><span class="hint" id="recState">Pronto para gravar</span></div>
+      <div class="recprog"><i id="recProg"></i></div>
+      <div class="row ctr">
+        <button class="btn rec" id="recBtn">● Rec</button>
+        <button class="btn" id="recPause" disabled>❚❚ Pause</button>
+        <button class="btn" id="recStop" disabled>■ Stop</button>
+      </div>
+      <div class="row ctr">
+        <button class="btn pri" id="recPlay" disabled>▶ Reproduzir</button>
+        <button class="btn gho" id="recClear" disabled>Descartar</button>
+      </div>
+      <p class="hint" style="margin:0; text-align:center">Aperte Rec e mova as fichas ou desenhe: tudo é gravado em tempo real. No Pause você reposiciona sem gastar tempo. A gravação vai junto quando você salva a jogada.</p>
+    </div>
+  </div>
+
+  <div class="card stack" style="margin-top:11px" id="frameCard">
     <div class="row ctr" style="gap:10px">
       <span class="eyebrow">Movimentação por quadros</span>
       <span class="hint" id="fInfo">1 de 1</span>
@@ -350,7 +525,7 @@ details[open] summary{border-bottom:1px solid var(--line)}
   <div class="card stack" style="margin-top:11px">
     <span class="eyebrow" style="text-align:center">Jogadas salvas</span>
     <div class="row ctr">
-      <input id="playName" placeholder="Nome da jogada" style="flex:1; min-width:130px; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:9px 11px">
+      <input id="playName" aria-label="Nome da jogada" placeholder="Nome da jogada" style="flex:1; min-width:130px; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:9px 11px">
       <button class="btn pri" id="playSave">Salvar</button>
     </div>
     <div id="playList" class="stack"></div>
@@ -366,7 +541,10 @@ details[open] summary{border-bottom:1px solid var(--line)}
 <section id="v-rot" hidden>
   <div id="rotWrap" class="cols" style="margin-top:11px">
    <div class="colA rotgrid">
-    <p class="hint" style="margin:0; text-align:center">Rodízio <b>5×1</b> — toque na rotação e depois na fase.</p>
+    <div class="rothead">
+      <div><span class="eyebrow">Rodízio 5×1</span><h2 id="rotTitle">Rotação 1</h2></div>
+      <button class="btn pri" id="rotNext">Girar ↻</button>
+    </div>
     <div class="rotbar" id="rotbar"></div>
 
     <div class="group" id="phaseSel" style="width:100%">
@@ -378,13 +556,10 @@ details[open] summary{border-bottom:1px solid var(--line)}
       <div class="court" id="rotCourt"></div>
     </div>
 
-    <div class="row ctr" style="gap:14px">
-      <div class="legend">
-        <span><b>L</b> levantador</span><span><b>C</b> central</span>
-        <span><b>P</b> ponteiro</span><span><b>O</b> oposto</span>
-        <span><b>P1–P6</b> zonas</span>
-      </div>
-      <button class="btn pri" id="rotNext">Girar ↻</button>
+    <div class="legend">
+      <span><i class="dot r-L"></i>Levantador</span><span><i class="dot r-C"></i>Central</span>
+      <span><i class="dot r-P"></i>Ponteiro</span><span><i class="dot r-O"></i>Oposto</span>
+      <span><i class="dot r-LIB"></i>Líbero</span>
     </div>
 
    </div>
@@ -425,7 +600,7 @@ details[open] summary{border-bottom:1px solid var(--line)}
 <section id="v-learn" hidden></section>
 </main>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* =========================================================
@@ -616,6 +791,7 @@ function stagePt(e){
   return [(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];
 }
 function onDown(e){
+  if(REC.playing)return;
   const p=stagePt(e);
   if(p[0]<0||p[0]>1||p[1]<0||p[1]>1)return;
   if(state.tool==='move'){
@@ -623,6 +799,7 @@ function onDown(e){
     if(!el)return;
     const t=frame().toks.find(x=>x.id===el.dataset.id); if(!t)return;
     el.classList.remove('anim'); drag={t,el,x0:t.x,y0:t.y}; select(t.id); e.preventDefault();
+    recLog({id:t.id,x:r1(t.x),y:r1(t.y)});
     return;
   }
   if(state.tool==='erase'){eraseAt(p); e.preventDefault(); return;}
@@ -634,6 +811,7 @@ function onMove(e){
     const p=stagePt(e), l=toLog(clamp(p[0]*100,1,99),clamp(p[1]*100,1,99));
     drag.t.x=l[0]; drag.t.y=l[1];
     drag.el.style.left=(p[0]*100)+'%'; drag.el.style.top=(p[1]*100)+'%';
+    recLog({id:drag.t.id,x:r1(l[0]),y:r1(l[1])},true);
     e.preventDefault(); return;
   }
   if(cur){
@@ -646,11 +824,13 @@ function onMove(e){
 function onUp(){
   if(cur){
     const d=Math.hypot(cur.pts[cur.pts.length-1][0]-cur.pts[0][0],cur.pts[cur.pts.length-1][1]-cur.pts[0][1]);
-    if(d>.015){frame().strokes.push(cur); pushHist({t:'stroke',f:state.f});}
+    if(d>.015){frame().strokes.push(cur); pushHist({t:'stroke',f:state.f});
+      recLog({s:JSON.parse(JSON.stringify(cur))});}
     cur=null; redraw();
   }
   if(drag&&(Math.abs(drag.t.x-drag.x0)>.4||Math.abs(drag.t.y-drag.y0)>.4))
     pushHist({t:'move',f:state.f,id:drag.t.id,x:drag.x0,y:drag.y0});
+  if(drag)recLog({id:drag.t.id,x:r1(drag.t.x),y:r1(drag.t.y)});
   drag=null;
 }
 function segDist(p,a,b){
@@ -733,7 +913,7 @@ function setSurface(sf){
   store.set('surface',sf);
 }
 $('#surfSel').onclick=e=>{const b=e.target.closest('button');if(!b)return;setSurface(b.dataset.s);};
-$('#viewmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;state.view=b.dataset.m;pressGroup('#viewmode','m',state.view);
+$('#viewmode').onclick=e=>{const b=e.target.closest('button');if(!b)return;recDiscard();state.view=b.dataset.m;pressGroup('#viewmode','m',state.view);
   clearHist();state.frames=[{toks:defaultTokens(),strokes:[]}];state.f=0;renderFrames();buildCourt();syncTool();};
 function countBtns(host,side){
   host.innerHTML=[1,2,3,4,5,6].map(n=>`<button data-n="${n}" aria-pressed="${n===(side==='A'?state.nA:state.nB)}">${n}</button>`).join('');
@@ -761,7 +941,7 @@ const TOOLHINT={move:'Modo mover: arraste as fichas com o dedo. O ↶ desfaz o �
 $('#tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;state.tool=b.dataset.t;
   $$('#tools button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.t===state.tool)));
   $('#toolHint').textContent=TOOLHINT[state.tool]||''; syncTool();};
-$('#colors').innerHTML=COLORS.map((c,i)=>`<button class="sw" style="background:${c}" data-c="${c}" aria-pressed="${i===0}"></button>`).join('');
+$('#colors').innerHTML=COLORS.map((c,i)=>`<button class="sw" aria-label="Cor ${i+1}" style="background:${c}" data-c="${c}" aria-pressed="${i===0}"></button>`).join('');
 $('#colors').onclick=e=>{const b=e.target.closest('button');if(!b)return;state.color=b.dataset.c;
   $$('#colors button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.c===state.color)));};
 $('#undo').onclick=doUndo;
@@ -770,7 +950,7 @@ $('#clearDraw').onclick=()=>{
   pushHist({t:'clear',f:state.f,strokes:frame().strokes.slice()});
   frame().strokes=[]; redraw();
 };
-$('#resetCourt').onclick=()=>{clearHist();state.frames=[{toks:defaultTokens(),strokes:[]}];state.f=0;state.sel=null;$('#selPanel').hidden=true;renderFrames();drawTokens();redraw();syncTool();toast('Quadra reiniciada');};
+$('#resetCourt').onclick=()=>{clearHist();recDiscard();state.frames=[{toks:defaultTokens(),strokes:[]}];state.f=0;state.sel=null;$('#selPanel').hidden=true;renderFrames();drawTokens();redraw();syncTool();toast('Quadra reiniciada');};
 
 /* --- quadros / animação --- */
 function cloneFrame(f){return {toks:f.toks.map(t=>({...t})),strokes:JSON.parse(JSON.stringify(f.strokes))};}
@@ -801,12 +981,107 @@ $('#fPlay').onclick=async()=>{
   btn.disabled=false;
 };
 
+/* --- gravação ao vivo (Rec / Pause / Stop) ---
+   Guarda um instantâneo inicial do quadro e uma lista de eventos com tempo:
+   {t,id,x,y} posição de uma ficha, {t,s} traço desenhado. A reprodução interpola as posições. */
+const REC={st:'idle',acc:0,t0:0,clip:null,timer:null,playing:false,raf:0,last:0,mode:'frames'};
+const r1=v=>Math.round(v*10)/10;
+const recT=()=>REC.acc+(REC.st==='rec'?performance.now()-REC.t0:0);
+const fmtT=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
+function recLog(ev,throttle){
+  if(REC.st==='idle'||!REC.clip)return;
+  const t=Math.round(recT());
+  if(throttle&&t-REC.last<30)return;
+  REC.last=t; ev.t=t; REC.clip.ev.push(ev);
+}
+function recUI(){
+  const rec=REC.st==='rec', pau=REC.st==='pause', has=!!REC.clip&&REC.st==='idle', busy=REC.playing;
+  const live=rec||pau;
+  $('#recBtn').disabled=live||busy;
+  $('#recPause').disabled=!live; $('#recPause').textContent=pau?'▶ Continuar':'❚❚ Pause';
+  $('#recStop').disabled=!(live||busy);
+  $('#recPlay').disabled=!has||busy;
+  $('#recClear').disabled=!has||busy;
+  $('#recCard').classList.toggle('recording',rec);
+  stageEl.classList.toggle('recon',rec);
+  $('#recDot').className='recdot'+(rec?' on':pau?' pau':'');
+  if(live)$('#recClock').textContent=fmtT(recT());
+  else if(has)$('#recClock').textContent=fmtT(REC.clip.dur);
+  else if(!busy)$('#recClock').textContent='0:00';
+  $('#recState').textContent=busy?'Reproduzindo…':rec?'Gravando…':pau?'Em pausa':
+    has?`Gravado · ${REC.clip.ev.length} movimentos`:'Pronto para gravar';
+  if(!busy)$('#recProg').style.width=has?'100%':'0';
+}
+function recStart(){
+  if(REC.playing||REC.st!=='idle')return;
+  REC.clip={dur:0,land:state.land,init:cloneFrame(frame()),ev:[]};
+  REC.st='rec'; REC.acc=0; REC.t0=performance.now(); REC.last=0;
+  clearInterval(REC.timer); REC.timer=setInterval(recUI,200); recUI();
+}
+function recPauseTog(){
+  if(REC.st==='rec'){REC.acc+=performance.now()-REC.t0; REC.st='pause';}
+  else if(REC.st==='pause'){REC.t0=performance.now(); REC.st='rec';}
+  recUI();
+}
+function recStop(){
+  if(REC.playing){cancelAnimationFrame(REC.raf);REC.playing=false;recUI();return;}
+  if(REC.st==='idle')return;
+  if(REC.st==='rec')REC.acc+=performance.now()-REC.t0;
+  REC.clip.dur=Math.round(REC.acc); REC.st='idle'; clearInterval(REC.timer);
+  if(!REC.clip.ev.length){REC.clip=null; toast('Nada foi gravado');}
+  else toast('Gravação salva: '+fmtT(REC.clip.dur));
+  recUI();
+}
+function recDiscard(){
+  if(REC.st!=='idle'||REC.playing){REC.st='idle';clearInterval(REC.timer);cancelAnimationFrame(REC.raf);REC.playing=false;}
+  REC.clip=null; recUI();
+}
+function recPlay(){
+  const c=REC.clip; if(!c||REC.playing||REC.st!=='idle')return;
+  REC.playing=true; clearHist(); state.sel=null; $('#selPanel').hidden=true;
+  const f=frame(), init=cloneFrame(c.init);
+  f.toks=init.toks; f.strokes=init.strokes.slice();
+  const tl={}; init.toks.forEach(t=>tl[t.id]=[{t:0,x:t.x,y:t.y}]);
+  c.ev.forEach(e=>{if(e.id&&tl[e.id])tl[e.id].push(e);});
+  const sev=c.ev.filter(e=>e.s);
+  drawTokens(); syncTool(); recUI();
+  const t0=performance.now(), dur=Math.max(c.dur,1);
+  const step=()=>{
+    if(!REC.playing)return;
+    const t=Math.min(performance.now()-t0,dur);
+    $$('.tok',stageEl).forEach(el=>{
+      const a=tl[el.dataset.id], tk=f.toks.find(q=>q.id===el.dataset.id); if(!a||!tk)return;
+      let i=a.length-1; while(i>0&&a[i].t>t)i--;
+      const p=a[i], n=a[i+1]; let x=p.x, y=p.y;
+      if(n&&n.t>p.t){const k=(t-p.t)/(n.t-p.t); x=p.x+(n.x-p.x)*k; y=p.y+(n.y-p.y)*k;}
+      tk.x=x; tk.y=y; const s=toStage(x,y); el.style.left=s[0]+'%'; el.style.top=s[1]+'%';
+    });
+    f.strokes=c.init.strokes.concat(sev.filter(e=>e.t<=t).map(e=>e.s)); redraw();
+    $('#recProg').style.width=(t/dur*100)+'%'; $('#recClock').textContent=fmtT(t);
+    if(t<dur)REC.raf=requestAnimationFrame(step);
+    else{REC.playing=false; recUI();}
+  };
+  REC.raf=requestAnimationFrame(step);
+}
+function flipClip(c,toLand){
+  if(!c||c.land===toLand)return;
+  const fl=s=>{s.pts=s.pts.map(q=>toLand?[q[1],1-q[0]]:[1-q[1],q[0]]);};
+  c.init.strokes.forEach(fl); c.ev.forEach(e=>{if(e.s)fl(e.s);}); c.land=toLand;
+}
+function setRecMode(k){
+  REC.mode=k; pressGroup('#recMode','k',k);
+  $('#recLive').hidden=k!=='live'; $('#frameCard').hidden=k!=='frames';
+}
+$('#recMode').onclick=e=>{const b=e.target.closest('button');if(b)setRecMode(b.dataset.k);};
+$('#recBtn').onclick=recStart; $('#recPause').onclick=recPauseTog; $('#recStop').onclick=recStop;
+$('#recPlay').onclick=recPlay; $('#recClear').onclick=recDiscard;
+
 /* --- jogadas salvas --- */
 async function listPlays(){
   const p=await store.get('plays')||[];
   $('#playList').innerHTML=p.length?p.map((x,i)=>
     `<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding-top:8px">
-      <span style="font-size:13px">${x.name} <span class="hint">· ${x.frames.length} quadro(s)</span></span>
+      <span style="font-size:13px">${x.name} <span class="hint">· ${x.frames.length} quadro(s)${x.clip?' · gravação '+fmtT(x.clip.dur):''}</span></span>
       <span class="row" style="gap:6px">
         <button class="btn gho" data-load="${i}">Abrir</button>
         <button class="btn gho" data-del="${i}">×</button>
@@ -815,7 +1090,7 @@ async function listPlays(){
 $('#playSave').onclick=async()=>{
   const name=($('#playName').value||'').trim()||('Jogada '+new Date().toLocaleDateString('pt-BR'));
   const p=await store.get('plays')||[];
-  p.unshift({name,surface:state.surface,view:state.view,nA:state.nA,nB:state.nB,frames:state.frames});
+  p.unshift({name,surface:state.surface,view:state.view,nA:state.nA,nB:state.nB,frames:state.frames,clip:REC.clip||null});
   await store.set('plays',p.slice(0,40)); $('#playName').value=''; listPlays(); toast('Jogada salva');
 };
 $('#playList').onclick=async e=>{
@@ -823,7 +1098,8 @@ $('#playList').onclick=async e=>{
   const p=await store.get('plays')||[];
   if(b.dataset.del!=null){p.splice(+b.dataset.del,1);await store.set('plays',p);listPlays();return;}
   const x=p[+b.dataset.load]; if(!x)return;
-  clearHist();
+  clearHist(); recDiscard();
+  if(x.clip){flipClip(x.clip,state.land); REC.clip=x.clip; recUI(); setRecMode('live');}
   state.surface=x.surface;state.view=x.view;state.nA=x.nA;state.nB=x.nB;state.frames=x.frames;state.f=0;
   pressGroup('#surfSel','s',state.surface);pressGroup('#viewmode','m',state.view);
   document.body.classList.toggle('beach',state.surface==='beach');
@@ -901,9 +1177,9 @@ const ZLAB={4:[.06,.30],3:[.50,.05],2:[.94,.30],5:[.06,.66],6:[.50,.95],1:[.94,.
    y = 0 na rede, 1 na linha de fundo; a linha de 3 m fica em 1/3. */
 const RECEP={
   1:{4:[.08,.12],3:[.26,.24],2:[.80,.48],5:[.15,.52],6:[.50,.81],1:[.89,.70]},
-  6:{4:[.80,.48],3:[.59,.14],2:[.92,.24],5:[.50,.81],6:[.49,.27],1:[.15,.52]},
+  6:{4:[.15,.52],3:[.59,.14],2:[.92,.24],5:[.42,.81],6:[.64,.28],1:[.82,.50]},
   5:{4:[.08,.16],3:[.28,.60],2:[.92,.27],5:[.11,.38],6:[.52,.80],1:[.76,.55]},
-  4:{4:[.08,.11],3:[.28,.23],2:[.18,.51],5:[.49,.70],6:[.72,.51],1:[.92,.89]},
+  4:{4:[.08,.11],3:[.19,.22],2:[.33,.51],5:[.52,.72],6:[.74,.52],1:[.92,.89]},
   3:{4:[.18,.51],3:[.53,.11],2:[.92,.24],5:[.48,.77],6:[.69,.89],1:[.76,.53]},
   2:{4:[.08,.24],3:[.22,.53],2:[.92,.25],5:[.14,.88],6:[.52,.77],1:[.84,.58]}
 };
@@ -985,16 +1261,20 @@ function renderRot(animate){
     $('#rotCourt').innerHTML+=`<svg class="ovl" viewBox="0 0 100 100" preserveAspectRatio="none">${
       swapPairs(disp).map(pr=>swapSVG(PX(coords[pr[0]]),PX(coords[pr[1]]),W,H)).join('')}</svg>`;
   }
-  $$('.tok',st).forEach(e=>e.remove());
+  /* reaproveita as fichas por função: assim elas deslizam de uma rotação/fase para a outra */
+  const keep=new Set(ZONES.map(z=>disp[z]));
+  $$('.tok',st).forEach(e=>{if(!keep.has(e.dataset.role))e.remove();});
   ZONES.forEach(z=>{
     const role=disp[z], c=PX(coords[z]);
-    const d=document.createElement('div');
-    d.className='tok '+(role==='LIB'?'lib':'a')+(animate?' anim':'');
+    let d=$(`.tok[data-role="${role}"]`,st);
+    if(!d){d=document.createElement('div');d.dataset.role=role;st.appendChild(d);
+      d.style.left=c[0]+'%'; d.style.top=c[1]+'%';}
+    d.className='tok r-'+cat(role)+(role==='L'?' setter':'')+(animate?' anim':'');
     d.style.left=c[0]+'%'; d.style.top=c[1]+'%';
     d.style.fontSize=ROLES[role].s.length>2?'10px':'13px';
     d.innerHTML=ROLES[role].s+`<small>P${z}</small>`;
-    st.appendChild(d);
   });
+  $('#rotTitle').textContent='Rotação '+(R.rot+1);
   renderExp(disp);
   $$('#rotbar button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.r===R.rot)));
 }
@@ -1049,7 +1329,7 @@ function renderExp(disp){
 /* controles */
 function buildRotBar(){
   $('#rotbar').innerHTML=[0,1,2,3,4,5].map(i=>
-    `<button class="rchip" data-r="${i}" aria-pressed="${i===R.rot}">R${i+1}</button>`).join('');
+    `<button class="rchip" data-r="${i}" aria-pressed="${i===R.rot}">${i+1}</button>`).join('');
 }
 $('#rotbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;R.rot=+b.dataset.r;renderRot(true);};
 $('#rotNext').onclick=()=>{R.rot=(R.rot+1)%6;buildRotBar();renderRot(true);};
@@ -1092,7 +1372,7 @@ const BPOS={
 function renderBeach(){
   const st=$('#bStage'), c=$('#bCourt'), d=BPOS[B.phase];
   st.className='stage beach'; fitStage(st,1.05);
-  const g={x0:9,x1:91,y0:14,y1:94}, w=g.x1-g.x0, h=g.y1-g.y0;
+  const g={x0:9,x1:91,y0:14,y1:84}, w=g.x1-g.x0, h=g.y1-g.y0;  /* sobra margem p/ sacador atrás da linha de fundo */
   const X=f=>g.x0+f*w, Y=f=>g.y0+f*h;
   let svg='';
   if(d.ATK&&d.target){
@@ -1138,58 +1418,65 @@ $('#bExtra').innerHTML=`
 /* =========================================================
    3. APRENDER — faltas e o sinal do árbitro
    ========================================================= */
-const BODY='<circle cx="30" cy="11" r="6"/><path d="M30 17v22"/><path d="M30 39l-7 21M30 39l7 21"/>';
-const O=(x,y)=>`transform-origin:${x}px ${y}px`;
-const SIG={
-  /* condução: o antebraço sobe devagar, palma para cima */
-  palmUp:`<path d="M30 22 19 30"/>
-    <g class="an an-sw" style="--r:38deg;${O(19,30)}"><path d="M19 30 43 27"/><path d="M43 27l5-4"/></g>
-    <path d="M52 24V12M52 12l-3 4M52 12l3 4" opacity=".5"/>`,
-  /* dedos levantados */
-  two:`<g class="an an-sw" style="--r:55deg;${O(30,22)}"><path d="M30 22 40 15 43 5"/></g>
-    <text class="an an-pop" x="48" y="17" font-size="17" style="${O(53,12)}">2</text>`,
-  four:`<g class="an an-sw" style="--r:55deg;${O(30,22)}"><path d="M30 22 40 15 43 5"/></g>
-    <text class="an an-pop" x="48" y="17" font-size="17" style="${O(53,12)}">4</text>`,
-  eight:`<g class="an an-sw" style="--r:-55deg;${O(30,22)}"><path d="M30 22 20 14 18 4"/></g>
-    <g class="an an-sw" style="--r:55deg;${O(30,22)}"><path d="M30 22 40 14 42 4"/></g>
-    <text class="an an-pop" x="23" y="36" font-size="15" style="${O(28,31)}">8</text>`,
-  /* antebraços sobem na vertical */
-  out:`<g class="an an-sw" style="--r:-45deg;${O(30,22)}"><path d="M30 22 16 27 16 8"/></g>
-    <g class="an an-sw" style="--r:45deg;${O(30,22)}"><path d="M30 22 44 27 44 8"/></g>`,
-  /* braço desce e aponta o chão */
-  inn:`<g class="an an-sw" style="--r:-35deg;${O(30,22)}"><path d="M30 22 41 32 47 46"/><path d="M47 46l-5-2M47 46l1-5"/></g>`,
-  /* indicador girando */
-  circle:`<path d="M30 23 23 31"/><circle cx="17" cy="39" r="8" stroke-dasharray="3 3" opacity=".45"/>
-    <g class="an an-spin" style="${O(17,39)}"><path d="M17 31A8 8 0 0 1 25 39"/><path d="M25 39l-4-2M25 39l3-3"/></g>`,
-  /* mão indica o lado da rede */
-  netSide:`<path d="M38 26h20" stroke-dasharray="3 2" opacity=".55"/>
-    <g class="an an-swing" style="${O(30,22)}"><path d="M30 22 43 26"/><path d="M43 26l4-2"/></g>`,
-  /* mão passa por cima da rede, palma para baixo */
-  netHand:`<path d="M34 31h24" stroke-dasharray="3 2" opacity=".55"/>
-    <g class="an an-slide"><path d="M30 21 41 22 55 22"/><path d="M55 22v4"/></g>`,
-  /* aponta para a linha */
-  line:`<path d="M36 54h24" opacity=".55"/>
-    <g class="an an-sw" style="--r:-35deg;${O(30,22)}"><path d="M30 22 40 33 45 43"/></g>`,
-  /* braço estendido sobe, palma para cima */
-  armUp:`<g class="an an-sw" style="--r:50deg;${O(30,22)}"><path d="M30 22 43 15 53 10"/><path d="M53 10l4-4"/></g>`,
-  /* antebraço desce, mão aberta */
-  downF:`<path d="M30 22 41 18"/>
-    <g class="an an-sw" style="--r:-75deg;${O(41,18)}"><path d="M41 18 47 31"/><path d="M47 31l4 3"/></g>
-    <path d="M55 10v16M55 26l-3-5M55 26l3-5" opacity=".5"/>`,
-  /* palma varre os dedos verticais */
-  brush:`<path d="M42 13v19"/><path d="M38 13v17" opacity=".5"/>
-    <g class="an an-slide"><path d="M26 26h18"/><path d="M26 26l4-4M26 26l4 4"/></g>`,
-  /* dois polegares */
-  thumbs:`<g class="an an-sw" style="--r:-35deg;${O(30,22)}"><path d="M30 22 20 27 20 17"/></g>
-    <g class="an an-sw" style="--r:35deg;${O(30,22)}"><path d="M30 22 40 27 40 17"/></g>`,
-  /* cartão levantado */
-  card:`<g class="an an-rise"><path d="M30 22 43 17"/>
-    <rect x="43" y="5" width="10" height="15" rx="2" fill="var(--accent)" stroke="none"/></g>`,
-  /* cartão cobrindo o pulso */
-  wrist:`<path d="M30 22 21 30 33 34"/>
-    <g class="an an-tap"><rect x="33" y="27" width="9" height="13" rx="2" fill="var(--accent)" stroke="none"/></g>`
+/* sinais do árbitro: boneco de frente, braços de dois segmentos (ombro + cotovelo).
+   pose = [ombro, cotovelo] em graus: 0 = braço caído; ombro 90 = horizontal; 180 = para cima.
+   cotovelo soma ao ombro. A silhueta tracejada mostra a pose final; o braço em destaque faz o gesto em loop. */
+const HAND={
+  open:'<rect x="-3.4" y="1" width="6.8" height="9" rx="3.2"/>',
+  fist:'<circle cy="3.4" r="3.8"/>',
+  point:'<path d="M0 0v10" /><circle cy="1.5" r="2.6"/>',
+  thumb:'<circle cy="3.4" r="3.8"/><path d="M0 1V-5" stroke-width="3.4"/>',
+  card:'<rect x="-4.5" y="-1" width="9" height="13" rx="1.8" class="cardrect"/>',
+  yel:'<rect x="-4.5" y="-1" width="9" height="13" rx="1.8" fill="#F2C230" stroke="none"/>'
 };
-const ico=k=>`<svg viewBox="0 0 62 64">${BODY}${SIG[k]||''}</svg>`;
+const fingers=n=>{let s='<circle cy="2.5" r="3"/>';const sp=n>2?13:16;
+  for(let i=0;i<n;i++){const a=(i-(n-1)/2)*sp;s+=`<path d="M0 2.5L${(Math.sin(a*Math.PI/180)*10).toFixed(1)} ${(2.5+Math.cos(a*Math.PI/180)*10).toFixed(1)}" stroke-width="1.9"/>`;}
+  return s;};
+const arm=(p,hand,{ghost=false,extra=''}={})=>{
+  const [a,b]=p[0], q=p[1]||p[0];
+  const st=`--sa:${-a}deg;--ea:${-b}deg;--sa2:${-q[0]}deg;--ea2:${-q[1]}deg`;
+  const fs=ghost?`transform:rotate(${-q[0]}deg)`:'';
+  const fe=ghost?`transform:rotate(${-q[1]}deg)`:'';
+  return `<g transform="translate(69 40)"><g class="${ghost?'gh':'sh'}" style="${st};${fs}">
+    <path d="M0 0V14"/><g transform="translate(0 14)"><g class="${ghost?'gh':'el'}" style="${st};${fe}">
+    <path d="M0 0V13"/><g transform="translate(0 13) scale(1.3)" class="hand">${hand}${extra}</g></g></g></g></g>`;
+};
+const rest=[[8,0]];
+/* cada sinal: R/L = [pose, mão, extras]; scene = elementos fixos (rede, linha) */
+const POSE={
+  palmUp:{R:[[[28,125]],'open'],cap:'sobe devagar, palma p/ cima',slow:1},
+  two:{R:[[[35,150]],fingers(2)],cap:'2 dedos',txt:['2',90,22]},
+  four:{R:[[[35,150]],fingers(4)],cap:'4 dedos',txt:['4',90,22]},
+  eight:{R:[[[35,150]],fingers(4)],L:[[[35,150]],fingers(4)],cap:'8 dedos (4 + 4)',txt:['8',55,14]},
+  out:{R:[[[90,90]],'open'],L:[[[90,90]],'open'],cap:'antebraços p/ cima, palmas p/ dentro'},
+  inn:{R:[[[75,-35]],'point'],cap:'aponta p/ o chão da quadra',
+    scene:'<path d="M74 96H108" opacity=".5"/><text x="91" y="93" class="tx">quadra</text>'},
+  circle:{R:[[[25,70]],'point',{extra:'<circle cy="14" r="7" stroke-dasharray="3 3" opacity=".5"/><g class="spin"><path d="M0 7A7 7 0 0 1 7 14" stroke-width="2.4"/></g>'}],cap:'gira o indicador',txt:null},
+  netSide:{R:[[[80,0]],'open'],cap:'toca a rede, lado de quem errou',
+    scene:'<path d="M78 46H108" stroke-dasharray="3 2" opacity=".6"/><text x="93" y="60" class="tx">rede</text>',tap:1},
+  netHand:{R:[[[88,0]],'open'],cap:'mão por cima da rede, palma p/ baixo',
+    scene:'<path d="M78 56H108" stroke-dasharray="3 2" opacity=".6"/><text x="93" y="68" class="tx">rede</text><path d="M96 44V52m0 0l-3-3m3 3l3-3" opacity=".7"/>'},
+  line:{R:[[[50,5]],'point'],cap:'aponta p/ a linha',
+    scene:'<path d="M72 96H108" stroke-width="3.4" opacity=".7"/><text x="90" y="91" class="tx">linha</text>'},
+  armUp:{R:[[[125,0]],'open'],cap:'braço esticado, rápido',fast:1},
+  downF:{R:[[[88,100],[88,5]],'open'],cap:'antebraço desce, mão aberta'},
+  brush:{L:[[[28,140]],'open'],R:[[[22,88],[22,122]],'open'],cap:'palma varre os dedos da outra mão'},
+  thumbs:{R:[[[35,105]],'thumb'],L:[[[35,105]],'thumb'],cap:'dois polegares'},
+  card:{R:[[[135,0]],'yel'],cap:'cartão erguido (amarelo ou vermelho)',card:1},
+  wrist:{L:[[[35,85]],'open'],R:[[[30,115],[30,98]],'yel'],cap:'cartão no pulso',tap:1}
+};
+function sigSVG(k){
+  const P=POSE[k]||{}, cls=(P.slow?' slow':'')+(P.fast?' fast':'')+(P.card?' cardcyc':'');
+  const mk=(side,ghost)=>{ if(!P[side])return `<g transform="translate(69 40)"><path d="M0 0V14M0 14l0 13" style="transform:rotate(-8deg)"/></g>`;
+    const [pose,hand,o]=P[side]; return arm(pose,HAND[hand]||hand,{ghost,...(o||{})}); };
+  const both=g=>mk('R',g)+`<g transform="translate(110 0) scale(-1 1)">${mk('L',g)}</g>`;
+  return `<svg class="sig${cls}" viewBox="0 0 110 100" aria-hidden="true">
+    <g class="body"><circle cx="55" cy="20" r="9"/><path d="M41 38Q55 33 69 38L66 80H44Z" class="torso"/><path d="M48 80V98M62 80V98"/></g>
+    <g class="scene">${P.scene||''}</g>
+    <g class="ghostg">${both(true)}</g><g class="live">${both(false)}</g>
+    ${P.txt?`<text class="num" x="${P.txt[1]}" y="${P.txt[2]}">${P.txt[0]}</text>`:''}</svg>`;
+}
+const ico=k=>sigSVG(k)+`<span class="cap">${(POSE[k]||{}).cap||''}</span>`;
 
 function faultHTML(groups){
   const openFirst=window.innerWidth<900;
@@ -1429,11 +1716,13 @@ if('serviceWorker' in navigator && hosted){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 
+$$('.tool[title]').forEach(b=>b.setAttribute('aria-label',b.title));
+
 /* boot */
 countBtns($('#cntA'),'A'); countBtns($('#cntB'),'B');
 state.land=window.innerWidth>=900;
 state.frames=[{toks:defaultTokens(),strokes:[]}];
-renderFrames(); listPlays(); buildRotBar(); updateUndo();
+renderFrames(); listPlays(); buildRotBar(); updateUndo(); recUI(); setRecMode('frames');
 store.get('surface').then(sf=>setSurface(sf==='beach'?'beach':'indoor'));
 function flipStrokes(toLand){
   state.frames.forEach(f=>f.strokes.forEach(s=>{
@@ -1444,7 +1733,7 @@ let lastWide=window.innerWidth>=900;
 window.addEventListener('resize',()=>{
   const w=window.innerWidth>=900;
   if(w!==lastWide){
-    lastWide=w; flipStrokes(w); state.land=w; renderLearn(); buildCourt(); syncTool();
+    lastWide=w; flipStrokes(w); flipClip(REC.clip,w); state.land=w; renderLearn(); buildCourt(); syncTool();
   }
   sizeStage();
   if(!$('#v-rot').hidden){ state.surface==='beach'?renderBeach():renderRot(false); }
