@@ -1,8 +1,8 @@
 /* Quadra — service worker
    HTML: rede primeiro (assim uma atualização no GitHub Pages aparece na próxima abertura).
    Resto: cache primeiro, atualizando por trás.                                            */
-const CACHE = 'quadra-v3';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
+const CACHE = 'quadra-v4';
+const ASSETS = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -26,10 +26,10 @@ self.addEventListener('fetch', e => {
       fetch(req)
         .then(res => {
           const copy = res.clone();
-          caches.open(CACHE).then(c => c.put('./index.html', copy));
+          if (res.ok) caches.open(CACHE).then(c => c.put('./', copy));
           return res;
         })
-        .catch(() => caches.match('./index.html').then(r => r || caches.match('./')))
+        .catch(() => caches.match('./'))
     );
     return;
   }

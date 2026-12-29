@@ -6,7 +6,7 @@
   "short_name": "Quadra",
   "description": "Prancheta tática de vôlei: monte jogadas, anime movimentações por quadros, estude as rotações do 5×1 e as faltas com os sinais do árbitro — quadra e areia, funciona offline.",
   "categories": ["sports", "education", "productivity"],
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
